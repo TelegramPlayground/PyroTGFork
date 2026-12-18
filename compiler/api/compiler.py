@@ -325,7 +325,11 @@ def start(format: bool = False):
         d[qualtype].append(c.qualname)
 
         if c.section == "types":
-            key = c.namespace
+            # Base types live under their typespace, which is not always the
+            # constructor namespace: walletStakingInfo returns wallet.StakingInfo,
+            # so grouping by namespace put the import in base/__init__.py while
+            # the module itself was written to base/wallet/.
+            key = c.typespace
 
             if key not in namespaces_to_types:
                 namespaces_to_types[key] = []
